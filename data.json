@@ -56,7 +56,7 @@
       "a": "",
       "b": "Hand Crank",
       "dimension": "Overworld",
-      "owner": "",
+      "owner": "MiniTubbes",
       "notes": "-- Change to \"Electrical Building Boilers\" cat\nDisplays starter boiler activity in Q1",
       "created": "2026-12-19T15:24:05.165Z"
     },
