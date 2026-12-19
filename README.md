@@ -5,15 +5,3 @@ A static GitHub Pages site for listing, adding, editing and deleting Minecraft C
 ## Categories
 
 Use **Categories** to create a category with a name and a shared Slot 1 item. Frequencies in a category only need a Slot 2 item, and changing the category's slot updates all of them. Deleting a category keeps its frequencies as uncategorized, with the old shared slot copied into each one.
-
-## Data format
-
-```json
-{
-  "categories": [ { "id": "...", "name": "Iron farm", "slot": "minecraft:iron_ingot" } ],
-  "items": [ { "id": "...", "name": "Door", "categoryId": "...", "a": "", "b": "minecraft:lever",
-               "dimension": "Overworld", "owner": "Steve", "notes": "...", "created": "ISO date" } ]
-}
-```
-
-`a` is slot 1 and `b` is slot 2. For items with a `categoryId`, slot 1 comes from the category and `a` is ignored. Order matters in Create, so (A, B) is not the same frequency as (B, A). The form warns when a pair is already used. Old files without `categories` still load.
