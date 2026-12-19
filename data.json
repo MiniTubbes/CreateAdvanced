@@ -22,6 +22,17 @@
       "owner": "",
       "notes": "",
       "created": "2026-12-19T15:17:38.984Z"
+    },
+    {
+      "id": "2725dcdd-2c11-4d43-9293-da01b8fda1fe",
+      "name": "Toggle Lighting",
+      "categoryId": "3032e192-f6a0-4804-936b-a932ad726426",
+      "a": "",
+      "b": "Powered Toggle Latch",
+      "dimension": "Overworld",
+      "owner": "",
+      "notes": "",
+      "created": "2026-12-19T15:18:28.912Z"
     }
   ]
 }
