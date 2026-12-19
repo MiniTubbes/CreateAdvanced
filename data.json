@@ -87,6 +87,17 @@
       "owner": "",
       "notes": "",
       "created": "2026-12-19T15:28:37.201Z"
+    },
+    {
+      "id": "6723ee20-8a12-482e-8be9-ba05f62a00ee",
+      "name": "Q1 Mute Alarms",
+      "categoryId": "3032e192-f6a0-4804-936b-a932ad726426",
+      "a": "",
+      "b": "Note Block",
+      "dimension": "Overworld",
+      "owner": "",
+      "notes": "",
+      "created": "2026-12-19T15:30:11.232Z"
     }
   ]
 }
