@@ -1,14 +1,22 @@
 {
+  "categories": [
+    {
+      "id": "example-cat-1",
+      "name": "Example: Iron farm",
+      "slot": "minecraft:iron_ingot"
+    }
+  ],
   "items": [
     {
-      "id": "4d1d33ac-dd65-4789-a28e-84b44f6fa051",
-      "name": "test",
-      "a": "minecraft:dirt",
-      "b": "minecraft:redstone",
+      "id": "example-1",
+      "name": "Example: Iron farm door",
+      "categoryId": "example-cat-1",
+      "a": "",
+      "b": "minecraft:lever",
       "dimension": "Overworld",
-      "owner": "",
-      "notes": "",
-      "created": "2026-12-19T14:12:21.212Z"
+      "owner": "Steve",
+      "notes": "Delete me. Transmitter at the farm, receiver on the door.",
+      "created": "2026-12-19T00:00:00.000Z"
     }
   ]
 }

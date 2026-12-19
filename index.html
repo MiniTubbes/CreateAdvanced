@@ -4,62 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Create Redstone Link Frequencies</title>
-<style>
-  :root{
-    --bg:#1b1d21; --panel:#25282e; --panel2:#2d3138; --line:#3b404a;
-    --text:#e8eaed; --muted:#9aa1ad; --accent:#d94b3d; --accent2:#f08a5d; --ok:#5fb878; --warn:#e8b04a;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-  header{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-  header h1{margin:0;font-size:20px;flex:1;min-width:220px}
-  header h1 small{display:block;font-weight:400;color:var(--muted);font-size:13px}
-  main{max-width:1000px;margin:0 auto;padding:20px 24px 60px}
-  .bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-  input,select,textarea,button{font:inherit;color:var(--text)}
-  input,select,textarea{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%}
-  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent2);outline-offset:-1px}
-  .bar input{flex:1;min-width:200px;width:auto}
-  .bar select{width:auto}
-  button{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px 14px;cursor:pointer}
-  button:hover:not(:disabled){border-color:var(--muted)}
-  button:disabled{opacity:.45;cursor:not-allowed}
-  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-  button.danger{color:#ff8a80}
-  .status{padding:10px 14px;border-radius:6px;background:var(--panel);border:1px solid var(--line);margin-bottom:16px;color:var(--muted);font-size:14px}
-  .status.err{border-color:#a33;color:#ff9a90}
-  .status.ok{border-color:#2f6f45;color:var(--ok)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}
-  .card h3{margin:0;font-size:16px}
-  .slots{display:flex;gap:8px}
-  .slot{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px;min-width:0}
-  .slot span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-  .slot b{display:flex;align-items:center;gap:8px;font-weight:600;word-break:break-word}
-  .sw{width:14px;height:14px;border-radius:3px;flex:none;border:1px solid rgba(255,255,255,.25)}
-  .meta{display:flex;gap:6px;flex-wrap:wrap}
-  .tag{font-size:12px;background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:1px 9px;color:var(--muted)}
-  .notes{color:var(--muted);font-size:14px;white-space:pre-wrap}
-  .actions{display:flex;gap:8px;margin-top:auto}
-  .actions button{padding:5px 12px;font-size:14px}
-  .empty{text-align:center;color:var(--muted);padding:50px 0}
-  dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:22px;width:min(520px,92vw)}
-  dialog::backdrop{background:rgba(0,0,0,.6)}
-  dialog h2{margin:0 0 14px;font-size:18px}
-  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
-  .row{display:flex;gap:10px}
-  .row>div{flex:1;min-width:0}
-  .dlg-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
-  .hint{font-size:13px;color:var(--muted);margin-top:6px}
-  .warn{color:var(--warn);font-size:13px;margin-top:8px;min-height:1em}
-  a{color:var(--accent2)}
-  code{background:var(--panel2);padding:1px 5px;border-radius:4px}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
   <h1>Create Redstone Link Frequencies<small>A public list of frequency pairs, stored in this repo's <code>data.json</code></small></h1>
   <button id="btnToken">🔑 Edit access</button>
+  <button id="btnCats">Categories</button>
   <button id="btnNew" class="primary">+ New frequency</button>
 </header>
 
@@ -67,26 +18,29 @@
   <div id="status" class="status">Loading…</div>
   <div class="bar">
     <input id="search" type="search" placeholder="Search by name, item, notes, owner…">
-    <select id="sort">
+    <select id="catFilter" aria-label="Filter by category"></select>
+    <select id="sort" aria-label="Sort">
       <option value="name">Sort: name</option>
       <option value="newest">Sort: newest</option>
       <option value="dimension">Sort: dimension</option>
     </select>
   </div>
-  <div id="list" class="grid"></div>
+  <div id="list"></div>
 </main>
 
-<!-- Create / edit dialog -->
+<!-- Create / edit frequency -->
 <dialog id="dlgEdit">
   <form method="dialog" id="formEdit">
     <h2 id="editTitle">New frequency</h2>
     <label for="fName">Label (what is this link for?)</label>
     <input id="fName" required maxlength="80" placeholder="e.g. Iron farm – door">
+    <label for="fCat">Category</label>
+    <select id="fCat"></select>
     <div class="row">
       <div><label for="fA">Slot 1 item</label><input id="fA" required list="items" placeholder="minecraft:redstone"></div>
       <div><label for="fB">Slot 2 item</label><input id="fB" required list="items" placeholder="minecraft:lever"></div>
     </div>
-    <div class="hint">Order matters in Create: (A, B) and (B, A) are different frequencies.</div>
+    <div class="hint" id="slotHint">Order matters in Create: (A, B) and (B, A) are different frequencies.</div>
     <div class="warn" id="dupWarn"></div>
     <div class="row">
       <div><label for="fDim">Dimension</label>
@@ -102,7 +56,27 @@
   </form>
 </dialog>
 
-<!-- Token dialog -->
+<!-- Categories -->
+<dialog id="dlgCats">
+  <h2>Categories</h2>
+  <p class="hint" style="margin-top:0">A category shares one Slot 1 item. Frequencies in it only need a Slot 2 item, and changing the category's slot updates all of them.</p>
+  <div id="catList" class="cat-list"></div>
+  <form id="formCat">
+    <h3 id="catFormTitle">New category</h3>
+    <div class="row">
+      <div><label for="cName">Name</label><input id="cName" required maxlength="60" placeholder="e.g. Iron farm"></div>
+      <div><label for="cSlot">Shared slot 1 item</label><input id="cSlot" required list="items" placeholder="minecraft:iron_ingot"></div>
+    </div>
+    <div class="warn" id="catWarn"></div>
+    <div class="dlg-actions">
+      <button type="button" id="catReset">Clear</button>
+      <button type="button" id="catClose">Close</button>
+      <button type="submit" class="primary" id="catSave">Save category</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Token -->
 <dialog id="dlgToken">
   <form method="dialog" id="formToken">
     <h2>Edit access</h2>
@@ -136,168 +110,6 @@
   <option value="create:andesite_casing"><option value="create:copper_casing"><option value="create:zinc_ingot">
 </datalist>
 
-<script>
-/* ===== CONFIG =====
-   On GitHub Pages (https://OWNER.github.io/REPO/) owner and repo are detected automatically.
-   If you use a custom domain or want to override, fill these in. */
-const CONFIG = { owner: "", repo: "", branch: "main", file: "data.json" };
-
-(function detect(){
-  if (CONFIG.owner && CONFIG.repo) return;
-  const h = location.hostname;
-  if (h.endsWith(".github.io")) {
-    CONFIG.owner = h.split(".")[0];
-    CONFIG.repo = location.pathname.split("/").filter(Boolean)[0] || h;
-  }
-})();
-
-const API = () => `https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${CONFIG.file}`;
-const $ = id => document.getElementById(id);
-const tokenKey = "create-freq-token";
-let state = { items: [], sha: null };
-let editingId = null;
-
-/* ---------- helpers ---------- */
-function setStatus(msg, kind=""){ const s=$("status"); s.textContent=msg; s.className="status "+kind; }
-const getToken = () => { try { return localStorage.getItem(tokenKey) || ""; } catch { return ""; } };
-const canEdit = () => !!getToken();
-const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
-const norm = s => s.trim().toLowerCase().replace(/^minecraft:/, "");
-function colorOf(str){ let h=0; for(const c of str) h=(h*31+c.charCodeAt(0))>>>0; return `hsl(${h%360} 55% 55%)`; }
-const b64 = s => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
-const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")), c => c.charCodeAt(0)));
-
-/* ---------- GitHub I/O ---------- */
-async function load(){
-  if (!CONFIG.owner) { // local preview fallback
-    try {
-      const r = await fetch(CONFIG.file + "?t=" + Date.now());
-      state = { items: (await r.json()).items || [], sha: null };
-      setStatus("Preview mode (not on GitHub Pages) – read-only.", "");
-      render(); return;
-    } catch(e){ setStatus("Could not load data.json: "+e.message, "err"); return; }
-  }
-  try {
-    const headers = { "Accept": "application/vnd.github+json" };
-    if (getToken()) headers.Authorization = "Bearer " + getToken();
-    const r = await fetch(`${API()}?ref=${CONFIG.branch}&t=${Date.now()}`, { headers });
-    if (!r.ok) throw new Error(r.status === 404 ? "data.json not found in the repo" : "GitHub API error " + r.status);
-    const j = await r.json();
-    state = { items: JSON.parse(unb64(j.content)).items || [], sha: j.sha };
-    setStatus(`${state.items.length} frequenc${state.items.length===1?"y":"ies"} · ` +
-      (canEdit() ? "edit access on" : "read-only (add a token via “Edit access” to change things)"), canEdit() ? "ok" : "");
-  } catch(e){
-    // fall back to the published file so visitors still see something
-    try {
-      const r = await fetch(CONFIG.file + "?t=" + Date.now());
-      state = { items: (await r.json()).items || [], sha: null };
-      setStatus("Showing published copy (GitHub API unavailable: "+e.message+"). Editing disabled.", "err");
-    } catch { setStatus("Failed to load: " + e.message, "err"); }
-  }
-  render();
-}
-
-async function save(message){
-  if (!canEdit()) { setStatus("Add a token first (🔑 Edit access).", "err"); return false; }
-  const body = {
-    message, branch: CONFIG.branch, sha: state.sha,
-    content: b64(JSON.stringify({ items: state.items }, null, 2) + "\n")
-  };
-  const r = await fetch(API(), {
-    method: "PUT",
-    headers: { "Accept":"application/vnd.github+json", "Authorization":"Bearer "+getToken(), "Content-Type":"application/json" },
-    body: JSON.stringify(body)
-  });
-  if (r.status === 409 || r.status === 422) { setStatus("Someone else changed the list. Reloaded – please redo your change.", "err"); await load(); return false; }
-  if (r.status === 401 || r.status === 403 || r.status === 404) { setStatus("Token rejected or lacks write access to this repo.", "err"); return false; }
-  if (!r.ok) { setStatus("Save failed: GitHub API error " + r.status, "err"); return false; }
-  state.sha = (await r.json()).content.sha;
-  setStatus("Saved to GitHub ✔", "ok");
-  return true;
-}
-
-/* ---------- render ---------- */
-function slotHtml(label, item){
-  const n = document.createElement("div"); n.className = "slot";
-  const l = document.createElement("span"); l.textContent = label;
-  const b = document.createElement("b");
-  const sw = document.createElement("i"); sw.className = "sw"; sw.style.background = colorOf(norm(item));
-  b.append(sw, document.createTextNode(item));
-  n.append(l, b); return n;
-}
-function render(){
-  const q = $("search").value.trim().toLowerCase();
-  let items = state.items.filter(i => !q || [i.name,i.a,i.b,i.notes,i.owner,i.dimension].join(" ").toLowerCase().includes(q));
-  const s = $("sort").value;
-  items.sort((x,y) => s==="newest" ? (y.created||"").localeCompare(x.created||"")
-                    : s==="dimension" ? (x.dimension||"").localeCompare(y.dimension||"") || x.name.localeCompare(y.name)
-                    : x.name.localeCompare(y.name));
-  const list = $("list"); list.replaceChildren();
-  if (!items.length) { const e=document.createElement("div"); e.className="empty"; e.textContent = state.items.length ? "No matches." : "No frequencies yet."; list.append(e); list.style.display="block"; return; }
-  list.style.display="";
-  for (const it of items){
-    const c = document.createElement("div"); c.className="card";
-    const h = document.createElement("h3"); h.textContent = it.name;
-    const slots = document.createElement("div"); slots.className="slots"; slots.append(slotHtml("Slot 1", it.a), slotHtml("Slot 2", it.b));
-    const meta = document.createElement("div"); meta.className="meta";
-    for (const t of [it.dimension, it.owner && "by "+it.owner]) if (t){ const g=document.createElement("span"); g.className="tag"; g.textContent=t; meta.append(g); }
-    c.append(h, slots, meta);
-    if (it.notes){ const n=document.createElement("div"); n.className="notes"; n.textContent=it.notes; c.append(n); }
-    const act = document.createElement("div"); act.className="actions";
-    const be = document.createElement("button"); be.textContent="Edit"; be.disabled=!canEdit(); be.onclick=()=>openEdit(it.id);
-    const bd = document.createElement("button"); bd.textContent="Delete"; bd.className="danger"; bd.disabled=!canEdit(); bd.onclick=()=>del(it.id);
-    act.append(be, bd); c.append(act);
-    list.append(c);
-  }
-  $("btnNew").disabled = !canEdit();
-}
-
-/* ---------- create / edit / delete ---------- */
-function dupCheck(){
-  const a = norm($("fA").value), b = norm($("fB").value);
-  const clash = a && b && state.items.find(i => i.id !== editingId && norm(i.a)===a && norm(i.b)===b);
-  $("dupWarn").textContent = clash ? `⚠ Already used by “${clash.name}” – those two receivers would be linked together.` : "";
-}
-function openEdit(id){
-  editingId = id || null;
-  const it = state.items.find(i => i.id === id) || {};
-  $("editTitle").textContent = id ? "Edit frequency" : "New frequency";
-  $("fName").value = it.name || ""; $("fA").value = it.a || ""; $("fB").value = it.b || "";
-  $("fDim").value = it.dimension || "Overworld"; $("fOwner").value = it.owner || ""; $("fNotes").value = it.notes || "";
-  dupCheck(); $("dlgEdit").showModal();
-}
-async function del(id){
-  const it = state.items.find(i => i.id === id); if (!it) return;
-  if (!confirm(`Delete “${it.name}”? This is committed to the public repo history.`)) return;
-  const before = state.items; state.items = before.filter(i => i.id !== id);
-  if (!(await save(`Delete frequency: ${it.name}`))) state.items = before;
-  render();
-}
-$("formEdit").addEventListener("submit", async e => {
-  e.preventDefault();
-  const rec = { id: editingId || uid(), name: $("fName").value.trim(), a: $("fA").value.trim(), b: $("fB").value.trim(),
-    dimension: $("fDim").value, owner: $("fOwner").value.trim(), notes: $("fNotes").value.trim() };
-  const before = state.items, old = before.find(i => i.id === rec.id);
-  rec.created = old?.created || new Date().toISOString();
-  state.items = old ? before.map(i => i.id === rec.id ? rec : i) : [...before, rec];
-  $("editSave").disabled = true;
-  const ok = await save(`${old ? "Update" : "Add"} frequency: ${rec.name}`);
-  $("editSave").disabled = false;
-  if (ok) $("dlgEdit").close(); else state.items = before;
-  render();
-});
-$("fA").addEventListener("input", dupCheck); $("fB").addEventListener("input", dupCheck);
-$("editCancel").onclick = () => $("dlgEdit").close();
-$("btnNew").onclick = () => openEdit(null);
-
-/* ---------- token ---------- */
-$("btnToken").onclick = () => { $("fToken").value = getToken(); $("dlgToken").showModal(); };
-$("tokenCancel").onclick = () => $("dlgToken").close();
-$("tokenClear").onclick = () => { try { localStorage.removeItem(tokenKey); } catch {} $("dlgToken").close(); load(); };
-$("formToken").addEventListener("submit", () => { try { localStorage.setItem(tokenKey, $("fToken").value.trim()); } catch {} load(); });
-
-$("search").addEventListener("input", render); $("sort").addEventListener("change", render);
-load();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
