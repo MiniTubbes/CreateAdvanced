@@ -98,6 +98,17 @@
       "owner": "",
       "notes": "",
       "created": "2026-12-19T15:30:11.232Z"
+    },
+    {
+      "id": "a0478895-399a-4c92-99cd-9b8490037617",
+      "name": "Q1 Display Power",
+      "categoryId": "3032e192-f6a0-4804-936b-a932ad726426",
+      "a": "",
+      "b": "Stick",
+      "dimension": "Overworld",
+      "owner": "",
+      "notes": "When disabled, cuts display power",
+      "created": "2026-12-19T15:31:06.152Z"
     }
   ]
 }
