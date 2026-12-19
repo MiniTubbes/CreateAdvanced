@@ -1,116 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Create Redstone Link Frequencies</title>
-<link rel="stylesheet" href="style.css">
-<link rel="icon" href="https://static.wikia.nocookie.net/create_mod/images/e/e9/Transmitter.png/revision/latest?cb=20250301014102">
-</head>
-<body>
-<header>
-  <h1>Create Redstone Link Frequencies<small>A public list of frequency pairs, stored in this repo's <code>data.json</code></small></h1>
-  <button id="btnToken">🔑 Edit access</button>
-  <button id="btnCats">Categories</button>
-  <button id="btnNew" class="primary">+ New frequency</button>
-</header>
-
-<main>
-  <div id="status" class="status">Loading…</div>
-  <div class="bar">
-    <input id="search" type="search" placeholder="Search by name, item, notes, owner…">
-    <select id="catFilter" aria-label="Filter by category"></select>
-    <select id="sort" aria-label="Sort">
-      <option value="name">Sort: name</option>
-      <option value="newest">Sort: newest</option>
-      <option value="dimension">Sort: dimension</option>
-    </select>
-  </div>
-  <div id="list"></div>
-</main>
-
-<!-- Create / edit frequency -->
-<dialog id="dlgEdit">
-  <form method="dialog" id="formEdit">
-    <h2 id="editTitle">New frequency</h2>
-    <label for="fName">Label (what is this link for?)</label>
-    <input id="fName" required maxlength="80" placeholder="e.g. Iron farm – door">
-    <label for="fCat">Category</label>
-    <select id="fCat"></select>
-    <div class="row">
-      <div><label for="fA">Slot 1 item</label><input id="fA" required list="items" placeholder="minecraft:redstone"></div>
-      <div><label for="fB">Slot 2 item</label><input id="fB" required list="items" placeholder="minecraft:lever"></div>
-    </div>
-    <div class="hint" id="slotHint">Order matters in Create: (A, B) and (B, A) are different frequencies.</div>
-    <div class="warn" id="dupWarn"></div>
-    <div class="row">
-      <div><label for="fDim">Dimension</label>
-        <select id="fDim"><option>Overworld</option><option>Nether</option><option>End</option><option>Other</option></select></div>
-      <div><label for="fOwner">Owner / builder</label><input id="fOwner" maxlength="40"></div>
-    </div>
-    <label for="fNotes">Notes</label>
-    <textarea id="fNotes" rows="3" maxlength="500" placeholder="Coordinates, what the receiver does, inverted signal…"></textarea>
-    <div class="dlg-actions">
-      <button type="button" id="editCancel">Cancel</button>
-      <button type="submit" class="primary" id="editSave">Save</button>
-    </div>
-  </form>
-</dialog>
-
-<!-- Categories -->
-<dialog id="dlgCats">
-  <h2>Categories</h2>
-  <p class="hint" style="margin-top:0">A category shares one Slot 1 item. Frequencies in it only need a Slot 2 item, and changing the category's slot updates all of them.</p>
-  <div id="catList" class="cat-list"></div>
-  <form id="formCat">
-    <h3 id="catFormTitle">New category</h3>
-    <div class="row">
-      <div><label for="cName">Name</label><input id="cName" required maxlength="60" placeholder="e.g. Iron farm"></div>
-      <div><label for="cSlot">Shared slot 1 item</label><input id="cSlot" required list="items" placeholder="minecraft:iron_ingot"></div>
-    </div>
-    <div class="warn" id="catWarn"></div>
-    <div class="dlg-actions">
-      <button type="button" id="catReset">Clear</button>
-      <button type="button" id="catClose">Close</button>
-      <button type="submit" class="primary" id="catSave">Save category</button>
-    </div>
-  </form>
-</dialog>
-
-<!-- Token -->
-<dialog id="dlgToken">
-  <form method="dialog" id="formToken">
-    <h2>Edit access</h2>
-    <p class="hint" style="margin-top:0">Anyone can <b>view</b> the list. To create, edit or delete, paste a GitHub
-      <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained token</a>
-      with <b>Contents: Read and write</b> on this repo. Only people you add as collaborators can write with a token. The token stays in this browser only.</p>
-    <label for="fToken">Token</label>
-    <input id="fToken" type="password" autocomplete="off" placeholder="github_pat_…">
-    <div class="dlg-actions">
-      <button type="button" id="tokenClear">Remove token</button>
-      <button type="button" id="tokenCancel">Cancel</button>
-      <button type="submit" class="primary">Save</button>
-    </div>
-  </form>
-</dialog>
-
-<datalist id="items">
-  <option value="minecraft:redstone"><option value="minecraft:lever"><option value="minecraft:stone_button">
-  <option value="minecraft:repeater"><option value="minecraft:comparator"><option value="minecraft:torch">
-  <option value="minecraft:redstone_torch"><option value="minecraft:piston"><option value="minecraft:observer">
-  <option value="minecraft:iron_ingot"><option value="minecraft:gold_ingot"><option value="minecraft:diamond">
-  <option value="minecraft:emerald"><option value="minecraft:coal"><option value="minecraft:copper_ingot">
-  <option value="minecraft:white_wool"><option value="minecraft:red_wool"><option value="minecraft:blue_wool">
-  <option value="minecraft:green_wool"><option value="minecraft:yellow_wool"><option value="minecraft:black_wool">
-  <option value="minecraft:cobblestone"><option value="minecraft:oak_planks"><option value="minecraft:glass">
-  <option value="minecraft:sand"><option value="minecraft:gravel"><option value="minecraft:dirt">
-  <option value="minecraft:apple"><option value="minecraft:bread"><option value="minecraft:wheat">
-  <option value="minecraft:sugar_cane"><option value="minecraft:bone_meal"><option value="minecraft:ender_pearl">
-  <option value="create:brass_ingot"><option value="create:andesite_alloy"><option value="create:cogwheel">
-  <option value="create:shaft"><option value="create:precision_mechanism"><option value="create:brass_casing">
-  <option value="create:andesite_casing"><option value="create:copper_casing"><option value="create:zinc_ingot">
-</datalist>
-
-<script src="app.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create Redstone Link Frequencies</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="https://static.wikia.nocookie.net/create_mod/images/e/e9/Transmitter.png/revision/latest?cb=20250301014102">
+  </head>
+  <body>
+    <header>
+      <h1>Create Redstone Link Frequencies<small>Public list of redstone frequencies on <code>CreateAdvanced.aternos.me:29240</code></small></h1>
+      <button id="btnToken">Access settings</button>
+      <button id="btnCats">Categories</button>
+      <button id="btnNew" class="primary">+ New frequency</button>
+    </header>
+  
+    <main>
+      <div id="status" class="status">Loading…</div>
+      <div class="bar">
+        <input id="search" type="search" placeholder="Search by name, item, notes, owner…">
+        <select id="catFilter" aria-label="Filter by category"></select>
+        <select id="sort" aria-label="Sort">
+          <option value="name">Sort: name</option>
+          <option value="newest">Sort: newest</option>
+          <option value="dimension">Sort: dimension</option>
+        </select>
+      </div>
+      <div id="list"></div>
+    </main>
+    
+    <!-- Create / edit frequency -->
+    <dialog id="dlgEdit">
+      <form method="dialog" id="formEdit">
+        <h2 id="editTitle">New frequency</h2>
+        <label for="fName">Frequency Label</label>
+        <input id="fName" required maxlength="80" placeholder="e.g. Iron farm door">
+        <label for="fCat">Category</label>
+        <select id="fCat"></select>
+        <div class="row">
+          <div><label for="fA">Slot 1 item</label><input id="fA" required list="items" placeholder="Iron Ingot"></div>
+          <div><label for="fB">Slot 2 item</label><input id="fB" required list="items" placeholder="Oak Door"></div>
+        </div>
+        <div class="hint" id="slotHint">Order matters in  (A, B) and (B, A) are different frequencies.</div>
+        <div class="warn" id="dupWarn"></div>
+        <div class="row">
+          <div><label for="fDim">Dimension</label>
+            <select id="fDim"><option>Overworld</option><option>Nether</option><option>End</option><option>Other</option></select></div>
+          <div><label for="fOwner">Created by</label><input id="fOwner" maxlength="40"></div>
+        </div>
+        <label for="fNotes">Notes</label>
+        <textarea id="fNotes" rows="3" maxlength="500" placeholder="A short description of what the frequency does when activated"></textarea>
+        <div class="dlg-actions">
+          <button type="button" id="editCancel">Cancel</button>
+          <button type="submit" class="primary" id="editSave">Save</button>
+        </div>
+      </form>
+    </dialog>
+    
+    <!-- Categories -->
+    <dialog id="dlgCats">
+      <h2>Categories</h2>
+      <p class="hint" style="margin-top:0">A category shares one Slot 1 item. Frequencies in it only need a Slot 2 item, and changing the category's slot updates all of them.</p>
+      <div id="catList" class="cat-list"></div>
+      <form id="formCat">
+        <h3 id="catFormTitle">New category</h3>
+        <div class="row">
+          <div><label for="cName">Name</label><input id="cName" required maxlength="60" placeholder="e.g. Iron farm"></div>
+          <div><label for="cSlot">Shared slot 1 item</label><input id="cSlot" required list="items" placeholder="Iron Ingot"></div>
+        </div>
+        <div class="warn" id="catWarn"></div>
+        <div class="dlg-actions">
+          <button type="button" id="catReset">Clear</button>
+          <button type="button" id="catClose">Close</button>
+          <button type="submit" class="primary" id="catSave">Save category</button>
+        </div>
+      </form>
+    </dialog>
+    
+    <!-- Token -->
+    <dialog id="dlgToken">
+      <form method="dialog" id="formToken">
+        <h2>Access settings</h2>
+        <p class="hint" style="margin-top:0">Anyone can <b>view</b> the list. To create, edit or delete, paste a GitHub
+          <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained token</a>
+          with <b>Contents: Read and write</b> on this repo. Only people added as collaborators can write with a token. The token stays in this browser only.</p>
+        <label for="fToken">Token</label>
+        <input id="fToken" type="password" autocomplete="off" placeholder="github_pat_…">
+        <div class="dlg-actions">
+          <button type="button" id="tokenClear">Remove token</button>
+          <button type="button" id="tokenCancel">Cancel</button>
+          <button type="submit" class="primary">Save</button>
+        </div>
+      </form>
+    </dialog>
+    
+    <datalist id="items">
+      <option value="Redstone"><option value="Lever"><option value="Stone Button">
+      <option value="Repeater"><option value="Comparator"><option value="Torch">
+      <option value="Redstone Torch"><option value="Piston"><option value="Observer">
+      <option value="Iron Ingot"><option value="Gold Ingot"><option value="Diamond">
+      <option value="Emerald"><option value="Coal"><option value="Copper Ingot">
+      <option value="White Wool"><option value="Red Wool"><option value="Blue Wool">
+      <option value="Green Wool"><option value="Yellow Wool"><option value="Black Wool">
+      <option value="Cobblestone"><option value="Oak Planks"><option value="Glass">
+      <option value="Sand"><option value="Gravel"><option value="Dirt">
+      <option value="Apple"><option value="Bread"><option value="Wheat">
+      <option value="Sugar Cane"><option value="Bone Meal"><option value="Ender Pearl">
+      <option value="Brass Ingot"><option value="Andesite Alloy"><option value="Cogwheel">
+      <option value="Shaft"><option value="Precision Mechanism"><option value="Brass Casing">
+      <option value="Andesite Casing"><option value="Copper Casing"><option value="Zinc Ingot">
+    </datalist>
+    
+    <script src="app.js" defer></script>
+  </body>
 </html>
