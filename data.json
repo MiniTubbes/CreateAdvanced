@@ -142,6 +142,17 @@
       "owner": "",
       "notes": "Isolates K1",
       "created": "2026-12-19T15:37:20.906Z"
+    },
+    {
+      "id": "60512b85-5d2b-49f4-b7f6-e4470349a011",
+      "name": "Q1 Kinetic Line 2 Disconnect",
+      "categoryId": "5d5aeca5-3202-4f51-a5d6-d16cdda4ce57",
+      "a": "",
+      "b": "Rotten Flesh",
+      "dimension": "Overworld",
+      "owner": "",
+      "notes": "Isolates Q2",
+      "created": "2026-12-19T15:38:15.019Z"
     }
   ]
 }
