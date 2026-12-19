@@ -4,6 +4,11 @@
       "id": "3032e192-f6a0-4804-936b-a932ad726426",
       "name": "Electrical Building MCR",
       "slot": "create:display_board"
+    },
+    {
+      "id": "5d5aeca5-3202-4f51-a5d6-d16cdda4ce57",
+      "name": "Electrical Building Boilers",
+      "slot": "Mechanical Pump"
     }
   ],
   "items": []
