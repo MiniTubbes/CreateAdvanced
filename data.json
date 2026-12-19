@@ -16,17 +16,6 @@
       "owner": "m",
       "notes": "",
       "created": "2026-12-19T15:09:00.189Z"
-    },
-    {
-      "id": "d014e099-7960-4315-a3d7-39cc4d0b77c2",
-      "name": "test",
-      "categoryId": "example-cat-1",
-      "a": "",
-      "b": "235altrhd",
-      "dimension": "Overworld",
-      "owner": "dfg",
-      "notes": "",
-      "created": "2026-12-19T15:09:27.300Z"
     }
   ]
 }
