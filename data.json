@@ -45,7 +45,7 @@
       "a": "Display Link",
       "b": "Transmitter",
       "dimension": "Overworld",
-      "owner": "",
+      "owner": "MiniTubbes",
       "notes": "Emits a pulse to update display links in real-time",
       "created": "2026-12-19T15:20:11.374Z"
     },
