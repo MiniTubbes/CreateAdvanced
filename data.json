@@ -153,6 +153,17 @@
       "owner": "",
       "notes": "Isolates Q2",
       "created": "2026-12-19T15:38:15.019Z"
+    },
+    {
+      "id": "12d7f6cf-3a67-4283-a4ba-4782625d86ba",
+      "name": "Q1 Boiler Heating: Lava Supply Safety Shutdown",
+      "categoryId": "5d5aeca5-3202-4f51-a5d6-d16cdda4ce57",
+      "a": "",
+      "b": "Carrot",
+      "dimension": "Overworld",
+      "owner": "",
+      "notes": "Shuts down lava pumps supplying the blaze burners",
+      "created": "2026-12-19T15:40:49.332Z"
     }
   ]
 }
