@@ -76,6 +76,17 @@
       "owner": "",
       "notes": "Disconnects Q1 from the grid",
       "created": "2026-12-19T15:27:33.504Z"
+    },
+    {
+      "id": "65f58506-f064-43ad-a4b6-aaca95476b08",
+      "name": "Q1 Brake",
+      "categoryId": "5d5aeca5-3202-4f51-a5d6-d16cdda4ce57",
+      "a": "",
+      "b": "Redstone",
+      "dimension": "Overworld",
+      "owner": "",
+      "notes": "Brakes Q1 and shuts down its boilers",
+      "created": "2026-12-19T15:28:37.201Z"
     }
   ]
 }
