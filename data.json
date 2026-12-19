@@ -54,6 +54,17 @@
       "owner": "",
       "notes": "-- Change to \"Electrical Building Boilers\" cat\nDisplays starter boiler activity in Q1",
       "created": "2026-12-19T15:24:05.165Z"
+    },
+    {
+      "id": "8a92b6d3-8188-4e21-af5d-6ae810a31c25",
+      "name": "Q1 Emergency Shutdown",
+      "categoryId": "5d5aeca5-3202-4f51-a5d6-d16cdda4ce57",
+      "a": "",
+      "b": "Spruce Planks",
+      "dimension": "Overworld",
+      "owner": "",
+      "notes": "",
+      "created": "2026-12-19T15:26:17.499Z"
     }
   ]
 }
