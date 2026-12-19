@@ -1,4 +1,10 @@
 {
-  "categories": [],
+  "categories": [
+    {
+      "id": "3032e192-f6a0-4804-936b-a932ad726426",
+      "name": "Electrical Building MCR",
+      "slot": "create:display_board"
+    }
+  ],
   "items": []
 }
