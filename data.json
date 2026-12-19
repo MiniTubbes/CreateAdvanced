@@ -33,6 +33,16 @@
       "owner": "",
       "notes": "Impulse toggle of MCR: Lighting",
       "created": "2026-12-19T15:18:28.912Z"
+    },
+    {
+      "id": "e5376f9f-35fe-45dc-a340-b70377c750f5",
+      "name": "Display Link Update Pulse",
+      "a": "Display Link",
+      "b": "Transmitter",
+      "dimension": "Overworld",
+      "owner": "",
+      "notes": "Emits a pulse to update display links in real-time",
+      "created": "2026-12-19T15:20:11.374Z"
     }
   ]
 }
