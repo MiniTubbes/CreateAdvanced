@@ -11,5 +11,17 @@
       "slot": "Mechanical Pump"
     }
   ],
-  "items": []
+  "items": [
+    {
+      "id": "60109783-1a4b-4484-ae4f-81ae2cf6658b",
+      "name": "Lighting",
+      "categoryId": "3032e192-f6a0-4804-936b-a932ad726426",
+      "a": "",
+      "b": "Redstone Lamp",
+      "dimension": "Overworld",
+      "owner": "",
+      "notes": "",
+      "created": "2026-12-19T15:17:38.984Z"
+    }
+  ]
 }
