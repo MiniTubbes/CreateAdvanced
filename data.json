@@ -65,6 +65,17 @@
       "owner": "",
       "notes": "Combined activation of emergency brake and disconnect clutch",
       "created": "2026-12-19T15:26:17.499Z"
+    },
+    {
+      "id": "3d010442-64d2-4fcc-a982-bc878958258d",
+      "name": "Q1 Disconnect",
+      "categoryId": "5d5aeca5-3202-4f51-a5d6-d16cdda4ce57",
+      "a": "",
+      "b": "Stick",
+      "dimension": "Overworld",
+      "owner": "",
+      "notes": "Disconnects Q1 from the grid",
+      "created": "2026-12-19T15:27:33.504Z"
     }
   ]
 }
