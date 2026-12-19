@@ -6,5 +6,16 @@
       "slot": "minecraft:iron_ingot"
     }
   ],
-  "items": []
+  "items": [
+    {
+      "id": "4c1d6a2a-a8bc-4957-9cfd-dea6c75bdf08",
+      "name": "test",
+      "a": "1",
+      "b": "2",
+      "dimension": "Overworld",
+      "owner": "m",
+      "notes": "",
+      "created": "2026-12-19T15:09:00.189Z"
+    }
+  ]
 }
