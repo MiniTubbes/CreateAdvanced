@@ -110,7 +110,7 @@ async function load() {
 
 async function save(message) {
     if (!canEdit()) {
-        setStatus("Add a token first (🔑 Edit access).", "err");
+        setStatus("Add a token first (Access settings).", "err");
         return false;
     }
     const r = await fetch(API(), {
@@ -325,7 +325,7 @@ function dupCheck() {
     const a = norm($("fA").value),
         b = norm($("fB").value);
     const clash = a && b && state.items.find(i => i.id !== editingId && norm(slotA(i)) === a && norm(i.b) === b);
-    $("dupWarn").textContent = clash ? `⚠ Already used by “${clash.name}” – those two receivers would be linked together.` : "";
+    $("dupWarn").textContent = clash ? `⚠ Already used by “${clash.name}” – those two frequencies would be linked together.` : "";
 }
 
 function openEdit(id, presetCat) {
@@ -460,7 +460,7 @@ async function delCat(id) {
 $("formCat").addEventListener("submit", async e => {
     e.preventDefault();
     if (!canEdit()) {
-        $("catWarn").textContent = "Add a token first (🔑 Edit access).";
+        $("catWarn").textContent = "Add a token first (Access settings).";
         return;
     }
     const name = $("cName").value.trim(),
