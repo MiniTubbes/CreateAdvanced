@@ -43,6 +43,17 @@
       "owner": "",
       "notes": "Emits a pulse to update display links in real-time",
       "created": "2026-12-19T15:20:11.374Z"
+    },
+    {
+      "id": "505ab08d-3731-4cd2-8c15-af9d61d58e95",
+      "name": "Q1 Starter Boiler Active",
+      "categoryId": "3032e192-f6a0-4804-936b-a932ad726426",
+      "a": "",
+      "b": "Hand Crank",
+      "dimension": "Overworld",
+      "owner": "",
+      "notes": "-- Change to \"Electrical Building Boilers\" category\nDisplays starter boiler activity in Q1",
+      "created": "2026-12-19T15:24:05.165Z"
     }
   ]
 }
