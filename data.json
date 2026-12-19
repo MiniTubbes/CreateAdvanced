@@ -1,3 +1,14 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "4d1d33ac-dd65-4789-a28e-84b44f6fa051",
+      "name": "test",
+      "a": "minecraft:dirt",
+      "b": "minecraft:redstone",
+      "dimension": "Overworld",
+      "owner": "",
+      "notes": "",
+      "created": "2026-12-19T14:12:21.212Z"
+    }
+  ]
 }
