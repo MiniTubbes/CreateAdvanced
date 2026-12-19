@@ -9,6 +9,11 @@
       "id": "5d5aeca5-3202-4f51-a5d6-d16cdda4ce57",
       "name": "Electrical Building Boilers",
       "slot": "Mechanical Pump"
+    },
+    {
+      "id": "5de71a0e-a9e0-496b-bb8b-63ee9ea340fd",
+      "name": "XP Farm",
+      "slot": "Nugget of Experience"
     }
   ],
   "items": [
