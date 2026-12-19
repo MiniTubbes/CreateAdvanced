@@ -6,17 +6,5 @@
       "slot": "minecraft:iron_ingot"
     }
   ],
-  "items": [
-    {
-      "id": "example-1",
-      "name": "Example: Iron farm door",
-      "categoryId": "example-cat-1",
-      "a": "",
-      "b": "minecraft:lever",
-      "dimension": "Overworld",
-      "owner": "Steve",
-      "notes": "Delete me. Transmitter at the farm, receiver on the door.",
-      "created": "2026-12-19T00:00:00.000Z"
-    }
-  ]
+  "items": []
 }
