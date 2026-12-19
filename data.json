@@ -120,6 +120,17 @@
       "owner": "",
       "notes": "Shuts down water pumps going into Boiler 1 and 2",
       "created": "2026-12-19T15:33:06.650Z"
+    },
+    {
+      "id": "f7565baa-b52e-4f14-97ea-d583b7b7cb4a",
+      "name": "Q1 Boiler 3 & 4 Water Cutoff",
+      "categoryId": "5d5aeca5-3202-4f51-a5d6-d16cdda4ce57",
+      "a": "",
+      "b": "Andesite",
+      "dimension": "Overworld",
+      "owner": "",
+      "notes": "Shuts down water pumps going into Boiler 3 and 4",
+      "created": "2026-12-19T15:34:13.438Z"
     }
   ]
 }
