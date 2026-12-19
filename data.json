@@ -109,6 +109,17 @@
       "owner": "",
       "notes": "When disabled, cuts display power",
       "created": "2026-12-19T15:31:06.152Z"
+    },
+    {
+      "id": "5f69fef5-510f-4f14-8c9e-f8f34f75e8d0",
+      "name": "Q1 Boiler 1 & 2 Water Cutoff",
+      "categoryId": "5d5aeca5-3202-4f51-a5d6-d16cdda4ce57",
+      "a": "",
+      "b": "Egg",
+      "dimension": "Overworld",
+      "owner": "",
+      "notes": "Shuts down water pumps going into Boiler 1 and 2",
+      "created": "2026-12-19T15:33:06.650Z"
     }
   ]
 }
