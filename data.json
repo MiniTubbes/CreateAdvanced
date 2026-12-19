@@ -169,6 +169,17 @@
       "owner": "",
       "notes": "Shuts down lava pumps supplying the blaze burners",
       "created": "2026-12-19T15:40:49.332Z"
+    },
+    {
+      "id": "3e9e565a-de0d-46c5-8ff1-1c02069aee0c",
+      "name": "Master",
+      "categoryId": "5de71a0e-a9e0-496b-bb8b-63ee9ea340fd",
+      "a": "",
+      "b": "Cart Assembler",
+      "dimension": "Overworld",
+      "owner": "",
+      "notes": "Turns the XP farm on/off",
+      "created": "2026-12-19T15:49:42.163Z"
     }
   ]
 }
